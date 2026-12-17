@@ -1,639 +1,550 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#4C8CE4">
-    <title>Privacy Policy · Live Translation: AI Translate</title>
-    <style>
-        /* ===== Theme (mirrors AppTheme.swift) ===== */
-        :root {
-            --accent: #4C8CE4;
-            --accent-2: #3B82F6;
-            --green: #10B981;
-            --orange: #F59E0B;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — AI Baby Generator</title>
+<meta name="description" content="Privacy Policy for the AI Baby Generator app. Your photos are processed only to create your result, are never stored on our servers, and are never sold.">
+<meta name="theme-color" content="#0a0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a12;
+    --bg-2:#0f0f1a;
+    --surface:#14141f;
+    --surface-2:#1a1a28;
+    --border:rgba(255,255,255,.07);
+    --border-strong:rgba(255,255,255,.12);
+    --text:#ecebf3;
+    --muted:#a09db3;
+    --faint:#6f6c82;
+    --pink:#ff9ecb;
+    --lilac:#b9a3ff;
+    --sky:#86d9ff;
+    --mint:#8ef0c8;
+    --grad:linear-gradient(120deg,var(--pink) 0%,var(--lilac) 50%,var(--sky) 100%);
+    --radius:18px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:28px}
+  body{
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ambient glow */
+  body::before,body::after{
+    content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none;
+  }
+  body::before{width:620px;height:620px;top:-220px;left:-160px;background:radial-gradient(circle,#ff7eb8 0%,transparent 70%)}
+  body::after{width:680px;height:680px;top:120px;right:-260px;background:radial-gradient(circle,#7a5cff 0%,transparent 70%);opacity:.28}
 
-            --bg: #F7F7F7;
-            --bg-top: #FFFFFF;
-            --bg-bottom: #F4F8FB;
-            --card: #FFFFFF;
-            --text: #1C1C1E;
-            --text-2: #636E72;
-            --separator: #DFE6E9;
-            --accent-soft: rgba(76, 140, 228, 0.10);
-            --shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-            --shadow-btn: 0 8px 20px rgba(76, 140, 228, 0.40);
-            --radius: 20px;
-        }
+  a{color:var(--sky);text-decoration:none;border-bottom:1px solid rgba(134,217,255,.3);transition:.2s}
+  a:hover{color:#fff;border-color:#fff}
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #080707;
-                --bg-top: #1C1C1E;
-                --bg-bottom: #080707;
-                --card: #1C1C1E;
-                --text: #FFFFFF;
-                --text-2: #A0A0A5;
-                --separator: #3A3A3C;
-                --accent-soft: rgba(76, 140, 228, 0.18);
-                --shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-            }
-        }
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:var(--maxw);margin:0 auto;padding:88px 28px 56px;text-align:center;position:relative;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px 8px 10px;border-radius:999px;
+    background:rgba(255,255,255,.04);border:1px solid var(--border-strong);
+    font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;
+    backdrop-filter:blur(8px);
+  }
+  .badge .logo{
+    width:26px;height:26px;border-radius:50%;background:var(--grad);
+    display:grid;place-items:center;
+  }
+  .badge .logo svg{width:15px;height:15px}
+  h1{
+    font-family:"Fraunces",Georgia,serif;font-weight:600;
+    font-size:clamp(40px,6.4vw,72px);line-height:1.05;letter-spacing:-.02em;
+    margin:26px 0 18px;
+  }
+  h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:660px;margin:0 auto;color:var(--muted);font-size:18px}
+  .meta{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;
+  }
+  .meta div{
+    font-size:13.5px;color:var(--muted);padding:7px 14px;border-radius:10px;
+    background:var(--surface);border:1px solid var(--border);
+  }
+  .meta b{color:var(--text);font-weight:600}
 
-        /* ===== Base ===== */
-        * { box-sizing: border-box; }
+  /* ---------- Highlights ---------- */
+  .highlights{
+    max-width:var(--maxw);margin:0 auto 70px;padding:0 28px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  .hl{
+    position:relative;padding:24px 22px;border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);overflow:hidden;
+    transition:transform .25s,border-color .25s;
+  }
+  .hl:hover{transform:translateY(-3px);border-color:var(--border-strong)}
+  .hl::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--grad);opacity:.8;
+  }
+  .hl .ic{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+    background:rgba(255,255,255,.05);border:1px solid var(--border);
+  }
+  .hl .ic svg{width:21px;height:21px}
+  .hl h3{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.35}
+  .hl p{font-size:14px;color:var(--muted);line-height:1.6}
 
-        html { scroll-behavior: smooth; }
+  /* ---------- Layout ---------- */
+  .wrap{
+    max-width:var(--maxw);margin:0 auto;padding:0 28px 80px;
+    display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start;
+  }
+  nav.toc{
+    position:sticky;top:28px;
+    padding:22px 8px 22px 22px;border-radius:var(--radius);
+    background:rgba(20,20,31,.7);border:1px solid var(--border);backdrop-filter:blur(10px);
+    max-height:calc(100vh - 56px);overflow:auto;
+  }
+  nav.toc::-webkit-scrollbar{width:6px}
+  nav.toc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:6px}
+  .toc-title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:12px}
+  nav.toc ol{list-style:none;counter-reset:t}
+  nav.toc li{counter-increment:t}
+  nav.toc a{
+    display:flex;gap:10px;padding:6px 10px 6px 0;border:0;color:var(--muted);font-size:14px;line-height:1.45;
+  }
+  nav.toc a::before{content:counter(t,decimal-leading-zero);color:var(--faint);font-variant-numeric:tabular-nums;font-size:12px;padding-top:2px}
+  nav.toc a:hover{color:var(--text)}
+  nav.toc a.active{color:#fff}
+  nav.toc a.active::before{color:var(--pink)}
 
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: var(--text);
-            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%) fixed;
-            background-color: var(--bg);
-            line-height: 1.65;
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-        }
+  main section{
+    padding:34px 0;border-bottom:1px solid var(--border);
+  }
+  main section:first-child{padding-top:0}
+  main section:last-child{border-bottom:0}
+  h2{
+    font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(26px,3vw,32px);
+    letter-spacing:-.01em;line-height:1.2;margin-bottom:16px;display:flex;align-items:baseline;gap:14px;
+  }
+  h2 .n{
+    font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:700;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:.06em;
+  }
+  h4{font-size:16.5px;font-weight:700;margin:22px 0 8px;color:#fff}
+  main p{color:#d4d2e0;margin-bottom:14px}
+  main p:last-child{margin-bottom:0}
+  strong{color:#fff;font-weight:600}
+  main ul{list-style:none;margin:8px 0 16px}
+  main ul li{
+    position:relative;padding-left:26px;margin-bottom:9px;color:#d4d2e0;
+  }
+  main ul li::before{
+    content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:50%;
+    background:var(--grad);
+  }
+  ul.cross li::before{
+    content:"✕";background:none;width:auto;height:auto;top:0;left:2px;
+    color:#ff8fa8;font-size:13px;font-weight:700;
+  }
+  ul.check li::before{
+    content:"✓";background:none;width:auto;height:auto;top:0;left:2px;
+    color:var(--mint);font-size:14px;font-weight:700;
+  }
 
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        a:hover { text-decoration: underline; }
+  .callout{
+    margin:20px 0;padding:20px 22px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(255,158,203,.08),rgba(134,217,255,.06));
+    border:1px solid rgba(185,163,255,.22);
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .callout svg{flex:0 0 22px;width:22px;height:22px;margin-top:3px}
+  .callout p{margin:0;color:var(--text)}
+  .callout.warn{background:rgba(255,196,120,.06);border-color:rgba(255,196,120,.25)}
 
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+  /* flow diagram */
+  .flow{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 22px;
+  }
+  .step{
+    padding:18px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);
+    position:relative;
+  }
+  .step .k{
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .step h5{font-size:15px;font-weight:700;margin:6px 0 4px;color:#fff}
+  .step p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0}
 
-        /* ===== Hero ===== */
-        .hero {
-            position: relative;
-            overflow: hidden;
-            color: #fff;
-            background: linear-gradient(135deg, #4C8CE4 0%, #3B82F6 55%, #2F6FD6 100%);
-            padding: calc(56px + env(safe-area-inset-top)) 0 96px;
-            border-radius: 0 0 36px 36px;
-        }
-        .hero::before,
-        .hero::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.10);
-            pointer-events: none;
-        }
-        .hero::before { width: 360px; height: 360px; top: -140px; right: -100px; }
-        .hero::after  { width: 220px; height: 220px; bottom: -90px; left: -60px; }
+  /* table */
+  .tbl{
+    width:100%;border-collapse:separate;border-spacing:0;margin:18px 0 6px;
+    border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:15px;
+  }
+  .tbl th,.tbl td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl th{background:var(--surface-2);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .tbl td{background:rgba(20,20,31,.55);color:#d4d2e0}
+  .tbl td:first-child{color:#fff;font-weight:600;width:30%}
+  .pill{
+    display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;
+  }
+  .pill.no{background:rgba(142,240,200,.12);color:var(--mint)}
+  .pill.temp{background:rgba(134,217,255,.12);color:var(--sky)}
+  .pill.you{background:rgba(255,158,203,.12);color:var(--pink)}
 
-        .hero .container { position: relative; z-index: 1; }
+  /* contact */
+  .contact{
+    margin-top:8px;padding:34px;border-radius:22px;text-align:center;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#1c1730,#141420 60%);border:1px solid var(--border-strong);
+  }
+  .contact::before{
+    content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:var(--grad);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none;
+  }
+  .contact p{color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;margin-top:18px;
+    padding:13px 22px;border-radius:12px;border:0;
+    background:var(--grad);color:#14111f;font-weight:700;font-size:15.5px;
+    box-shadow:0 10px 30px -10px rgba(185,163,255,.6);transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover{color:#14111f;transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,158,203,.7)}
+  .btn svg{width:18px;height:18px}
 
-        .badge-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
-            display: grid;
-            place-items: center;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.30);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            margin-bottom: 20px;
-        }
-        .badge-icon svg { width: 32px; height: 32px; }
+  footer{
+    border-top:1px solid var(--border);padding:30px 28px 40px;text-align:center;color:var(--faint);font-size:13.5px;
+  }
+  footer a{color:var(--muted);border:0}
 
-        .eyebrow {
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            opacity: 0.85;
-            margin: 0 0 6px;
-        }
+  .totop{
+    position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:14px;
+    display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border-strong);
+    color:var(--text);opacity:0;pointer-events:none;transition:.25s;cursor:pointer;
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{border-color:var(--lilac)}
+  .totop svg{width:18px;height:18px}
 
-        .hero h1 {
-            font-size: clamp(2rem, 6vw, 2.75rem);
-            line-height: 1.15;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin: 0 0 14px;
-        }
-
-        .hero p.lead {
-            font-size: 1.05rem;
-            max-width: 560px;
-            margin: 0 0 22px;
-            opacity: 0.92;
-        }
-
-        .date-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-        }
-        .date-pill svg { width: 16px; height: 16px; }
-
-        /* ===== At a glance ===== */
-        .glance {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-top: -60px;
-            position: relative;
-            z-index: 2;
-        }
-        .glance-item {
-            background: var(--card);
-            border-radius: 18px;
-            padding: 18px 16px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--separator);
-        }
-        .glance-item .ico {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            margin-bottom: 12px;
-        }
-        .glance-item .ico svg { width: 22px; height: 22px; }
-        .glance-item strong {
-            display: block;
-            font-size: 0.95rem;
-            line-height: 1.3;
-            margin-bottom: 2px;
-        }
-        .glance-item span {
-            font-size: 0.8rem;
-            color: var(--text-2);
-            line-height: 1.4;
-            display: block;
-        }
-
-        .tint-blue   { background: rgba(59, 130, 246, 0.14); color: #3B82F6; }
-        .tint-green  { background: rgba(16, 185, 129, 0.14); color: #10B981; }
-        .tint-orange { background: rgba(245, 158, 11, 0.16); color: #F59E0B; }
-        .tint-accent { background: var(--accent-soft);       color: var(--accent); }
-
-        /* ===== Table of contents ===== */
-        .toc {
-            margin: 36px 0 8px;
-        }
-        .toc h2 {
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-2);
-            margin: 0 0 12px;
-        }
-        .toc ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .toc a {
-            display: inline-block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 7px 14px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            transition: background 0.2s, color 0.2s, transform 0.2s;
-        }
-        .toc a:hover {
-            background: var(--accent);
-            color: #fff;
-            text-decoration: none;
-            transform: translateY(-1px);
-        }
-
-        /* ===== Section cards ===== */
-        main { padding: 20px 0 40px; }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--separator);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 26px 26px 10px;
-            margin-top: 18px;
-            scroll-margin-top: 20px;
-        }
-
-        .card-head {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-        .card-head .ico {
-            flex: 0 0 auto;
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            display: grid;
-            place-items: center;
-        }
-        .card-head .ico svg { width: 22px; height: 22px; }
-        .card h2 {
-            font-size: 1.3rem;
-            font-weight: 750;
-            letter-spacing: -0.01em;
-            margin: 0;
-        }
-
-        .card h3 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin: 22px 0 8px;
-            padding-top: 18px;
-            border-top: 1px solid var(--separator);
-        }
-        .card h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 6px; }
-
-        .card p {
-            color: var(--text-2);
-            margin: 0 0 16px;
-        }
-        .card p strong,
-        .card li strong { color: var(--text); }
-
-        .list {
-            list-style: none;
-            padding: 0;
-            margin: 0 0 16px;
-        }
-        .list li {
-            position: relative;
-            padding: 12px 14px 12px 44px;
-            margin-bottom: 10px;
-            border-radius: 14px;
-            background: var(--bg);
-            color: var(--text-2);
-            font-size: 0.95rem;
-        }
-        .list li::before {
-            content: "";
-            position: absolute;
-            left: 14px;
-            top: 15px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat;
-        }
-
-        .note {
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
-            padding: 14px 16px;
-            border-radius: 14px;
-            background: rgba(245, 158, 11, 0.10);
-            border: 1px solid rgba(245, 158, 11, 0.30);
-            color: var(--text-2);
-            font-size: 0.9rem;
-            margin: 0 0 16px;
-        }
-        .note svg { flex: 0 0 auto; width: 20px; height: 20px; color: #F59E0B; margin-top: 2px; }
-
-        /* ===== Contact CTA ===== */
-        .contact {
-            margin-top: 18px;
-            border-radius: var(--radius);
-            padding: 30px 26px;
-            text-align: center;
-            color: #fff;
-            background: linear-gradient(135deg, #4C8CE4 0%, #3B82F6 100%);
-            box-shadow: var(--shadow-btn);
-            scroll-margin-top: 20px;
-        }
-        .contact h2 {
-            margin: 0 0 6px;
-            font-size: 1.35rem;
-            font-weight: 800;
-        }
-        .contact p {
-            margin: 0 auto 20px;
-            max-width: 480px;
-            opacity: 0.92;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 22px;
-            border-radius: 14px;
-            background: #fff;
-            color: #3B82F6;
-            font-weight: 700;
-            font-size: 0.95rem;
-            word-break: break-all;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .btn:hover {
-            text-decoration: none;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-        }
-        .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
-
-        footer {
-            text-align: center;
-            font-size: 0.82rem;
-            color: var(--text-2);
-            padding: 10px 0 calc(40px + env(safe-area-inset-bottom));
-        }
-
-        /* ===== Responsive ===== */
-        @media (max-width: 720px) {
-            .glance { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 480px) {
-            .hero { padding-bottom: 84px; border-radius: 0 0 28px 28px; }
-            .card { padding: 22px 18px 8px; }
-            .card h2 { font-size: 1.15rem; }
-            .glance-item { padding: 16px 14px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { transition: none !important; }
-        }
-
-        @media print {
-            .hero { background: none; color: #000; border-radius: 0; padding: 20px 0; }
-            .hero::before, .hero::after, .badge-icon, .toc { display: none; }
-            .glance { margin-top: 0; }
-            .card, .glance-item { box-shadow: none; break-inside: avoid; }
-            .contact { background: none; color: #000; box-shadow: none; border: 1px solid #ccc; }
-        }
-    </style>
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .highlights{grid-template-columns:repeat(2,1fr)}
+    .wrap{grid-template-columns:1fr;gap:28px}
+    nav.toc{position:relative;top:0;max-height:none}
+    nav.toc ol{columns:2;column-gap:20px}
+    .flow{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .hero{padding:60px 20px 40px}
+    .highlights,.wrap{padding-left:20px;padding-right:20px}
+    .highlights{grid-template-columns:1fr}
+    nav.toc ol{columns:1}
+    .flow{grid-template-columns:1fr}
+    .tbl td:first-child{width:auto}
+    .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+    .contact{padding:26px 20px}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    body::before,body::after,nav.toc,.totop{display:none}
+    .wrap{display:block}
+    main p,main ul li,.tbl td{color:#111}
+  }
+</style>
 </head>
 <body>
 
-    <!-- ===== Hero ===== -->
-    <header class="hero">
-        <div class="container">
-            <div class="badge-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/>
-                    <path d="M9 12l2 2 4-4"/>
-                </svg>
-            </div>
-            <p class="eyebrow">Live Translation: AI Translate</p>
-            <h1>Privacy Policy</h1>
-            <p class="lead">Your conversations stay yours. Here's exactly what we process, why, and how we keep it safe.</p>
-            <span class="date-pill">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>
-                </svg>
-                Last Updated: December 8, 2026
-            </span>
-        </div>
-    </header>
+<header class="hero">
+  <div class="badge">
+    <span class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#14111f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+    </span>
+    AI Baby Generator
+  </div>
+  <h1>Privacy <span>Policy</span></h1>
+  <p class="lede">Your photos are personal. We built AI Baby Generator so that your images are used for one thing only — creating your result — and never stored on our servers or sold to anyone.</p>
+  <div class="meta">
+    <div>Effective date: <b>December 17, 2026</b></div>
+    <div>Last updated: <b>December 17, 2026</b></div>
+  </div>
+</header>
 
-    <div class="container">
+<div class="highlights">
+  <div class="hl">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9ecb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/><line x1="4" y1="4" x2="20" y2="20"/></svg></div>
+    <h3>No server storage</h3>
+    <p>We do not keep your photos or generated images on our servers.</p>
+  </div>
+  <div class="hl">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b9a3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+    <h3>Nothing kept on device</h3>
+    <p>The app does not save your photos. A result is saved only if you choose to save it.</p>
+  </div>
+  <div class="hl">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#86d9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v0"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+    <h3>Never sold</h3>
+    <p>Your images are never sold, rented or traded to anyone, for any reason.</p>
+  </div>
+  <div class="hl">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8ef0c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
+    <h3>No AI training</h3>
+    <p>Your photos are not used to train or improve AI models.</p>
+  </div>
+</div>
 
-        <!-- ===== At a glance ===== -->
-        <section class="glance" aria-label="Privacy at a glance">
-            <div class="glance-item">
-                <div class="ico tint-blue" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M3 3l18 18"/>
-                    </svg>
-                </div>
-                <strong>No audio stored</strong>
-                <span>Processed in real time only</span>
-            </div>
-            <div class="glance-item">
-                <div class="ico tint-green" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-                    </svg>
-                </div>
-                <strong>Encrypted</strong>
-                <span>TLS 1.2+ in transit</span>
-            </div>
-            <div class="glance-item">
-                <div class="ico tint-orange" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M4 21v-1a6 6 0 0 1 9-5.2M16 16l5 5M21 16l-5 5"/>
-                    </svg>
-                </div>
-                <strong>No account</strong>
-                <span>No sign-up required</span>
-            </div>
-            <div class="glance-item">
-                <div class="ico tint-accent" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>
-                    </svg>
-                </div>
-                <strong>No AI training</strong>
-                <span>Your data never trains models</span>
-            </div>
-        </section>
+<div class="wrap">
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#collect">Information we collect</a></li>
+      <li><a href="#photos">How your photos are used</a></li>
+      <li><a href="#ai">How we use AI</a></li>
+      <li><a href="#storage">Storage &amp; retention</a></li>
+      <li><a href="#selling">We never sell your data</a></li>
+      <li><a href="#third">Third-party services</a></li>
+      <li><a href="#permissions">Device permissions</a></li>
+      <li><a href="#consent">Responsible use &amp; consent</a></li>
+      <li><a href="#disclaimer">AI-generated content</a></li>
+      <li><a href="#children">Children's privacy</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#rights">Your privacy rights</a></li>
+      <li><a href="#international">International users</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </nav>
 
-        <!-- ===== Contents ===== -->
-        <nav class="toc" aria-label="Contents">
-            <h2>Jump to</h2>
-            <ul>
-                <li><a href="#introduction">Introduction</a></li>
-                <li><a href="#information">Information We Collect</a></li>
-                <li><a href="#microphone">Microphone</a></li>
-                <li><a href="#security">Data Security</a></li>
-                <li><a href="#retention">Data Retention</a></li>
-                <li><a href="#rights">Your Rights</a></li>
-                <li><a href="#children">Children</a></li>
-                <li><a href="#changes">Changes</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+  <main>
+    <section id="intro">
+      <h2><span class="n">01</span>Introduction</h2>
+      <p>This Privacy Policy explains how <strong>AI Baby Generator</strong> (the "App", "we", "us" or "our") handles information when you use our mobile application. It describes what we collect, what we do not collect, how images you provide are processed by artificial intelligence, and the choices and rights you have.</p>
+      <p>We designed the App around a simple principle: <strong>collect as little as possible and keep nothing we don't need.</strong> By using the App, you agree to the practices described in this policy. If you do not agree, please do not use the App.</p>
+    </section>
 
-        <main>
+    <section id="collect">
+      <h2><span class="n">02</span>Information we collect</h2>
+      <h4>Information we do not collect</h4>
+      <p>The App does not require an account, and we do not ask for or collect:</p>
+      <ul class="cross">
+        <li>Your name, email address, phone number or postal address (unless you contact us by email)</li>
+        <li>Your precise location</li>
+        <li>Your contacts, messages, call logs or browsing history</li>
+        <li>Biometric identifiers or facial recognition templates</li>
+        <li>A permanent library or archive of your photos</li>
+      </ul>
 
-            <!-- Introduction -->
-            <section class="card" id="introduction">
-                <div class="card-head">
-                    <div class="ico tint-accent" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>
-                        </svg>
-                    </div>
-                    <h2>Introduction</h2>
-                </div>
-                <p><strong>Live Translation: AI Translate</strong> ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application. By using Live Translation: AI Translate, you agree to the collection and use of information in accordance with this policy.</p>
-            </section>
+      <h4>Information you choose to provide</h4>
+      <ul>
+        <li><strong>Photos:</strong> the parent or face photos you select or take so the App can generate a predicted baby image. These are used only as described in <a href="#photos">Section 3</a>.</li>
+        <li><strong>Optional preferences:</strong> settings such as the baby's gender or age range you choose inside the App, used only to shape your result.</li>
+        <li><strong>Support messages:</strong> if you email us, we receive your email address and whatever you include in your message, which we use only to reply to you.</li>
+      </ul>
 
-            <!-- Information We Collect -->
-            <section class="card" id="information">
-                <div class="card-head">
-                    <div class="ico tint-blue" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
-                        </svg>
-                    </div>
-                    <h2>Information We Collect</h2>
-                </div>
+      <h4>Information collected automatically</h4>
+      <p>Like most apps, limited technical information may be processed by the app stores and by the services that make the App work (for example, device type, operating system version, app version, and anonymous crash or performance data). This information does not include your photos and is not used to identify you personally.</p>
 
-                <h3>Audio Data</h3>
-                <ul class="list">
-                    <li><strong>Audio Input:</strong> We do not store any audio data. Audio is processed in real-time for transcription and translation purposes only.</li>
-                </ul>
+      <h4>Purchases</h4>
+      <p>If the App offers in-app purchases or subscriptions, payments are handled entirely by the <strong>Apple App Store</strong> or <strong>Google Play</strong>. We never see or store your card number or billing details. We only receive confirmation of whether a purchase is active so we can unlock features.</p>
+    </section>
 
-                <h3>Transcription and Translation Data</h3>
-                <ul class="list">
-                    <li><strong>Text Data:</strong> Transcriptions and translations are processed within the Application and are not retained after your session ends. No transcriptions or translated text are stored in external databases.</li>
-                </ul>
+    <section id="photos">
+      <h2><span class="n">03</span>How your photos are used</h2>
+      <p>Your photos are used for <strong>one purpose only: to generate the baby image you asked for.</strong> Here is what happens, step by step:</p>
+      <div class="flow">
+        <div class="step"><div class="k">Step 1</div><h5>You select photos</h5><p>You choose or take photos inside the App. Nothing is uploaded until you start a generation.</p></div>
+        <div class="step"><div class="k">Step 2</div><h5>Secure transfer</h5><p>The photos are sent over an encrypted (HTTPS/TLS) connection for AI processing.</p></div>
+        <div class="step"><div class="k">Step 3</div><h5>AI generation</h5><p>The AI model reads the photos in memory and creates your result.</p></div>
+        <div class="step"><div class="k">Step 4</div><h5>Discarded</h5><p>The result is returned to you and the photos are discarded — not stored on our servers.</p></div>
+      </div>
+      <p>We do <strong>not</strong> use your photos for advertising, profiling, facial recognition, identity verification, or any purpose other than producing your result.</p>
+    </section>
 
-                <h3>Speech-to-Text Services</h3>
-                <p>We utilize trusted third-party providers for real-time speech-to-text transcription. These services require an internet connection, as audio is processed on secure servers to generate accurate transcriptions. Our providers adhere to strict privacy standards:</p>
-                <ul class="list">
-                    <li><strong>No Model Training:</strong> Your audio and transcripts are never used to train or improve speech recognition models.</li>
-                    <li><strong>No Data Retention:</strong> Audio and transcript data are not stored by our providers — processing occurs in real-time only.</li>
-                    <li><strong>Encryption:</strong> All communication is encrypted using TLS 1.2+ protocols.</li>
-                </ul>
+    <section id="ai">
+      <h2><span class="n">04</span>How we use AI</h2>
+      <p>AI Baby Generator uses generative artificial intelligence to blend facial features from the photos you provide and create an imaginative illustration of what a baby might look like. We are committed to using AI safely and responsibly:</p>
+      <ul class="check">
+        <li><strong>Purpose-limited:</strong> AI processing happens only when you request a result, and only on the photos you choose.</li>
+        <li><strong>Transient processing:</strong> images are handled in temporary memory during generation and are not kept afterwards.</li>
+        <li><strong>No model training:</strong> your photos and results are not used by us to train, fine-tune or improve any AI model.</li>
+        <li><strong>No facial recognition:</strong> the App does not identify who is in a photo, and does not build or store face templates or biometric profiles.</li>
+        <li><strong>No automated decisions:</strong> the AI does not make any decision that has legal or similarly significant effects on you.</li>
+        <li><strong>Content safeguards:</strong> we may use automated filters to block misuse, such as attempts to generate inappropriate or harmful content.</li>
+      </ul>
+    </section>
 
-                <h3>Translation Services</h3>
-                <p>We utilize industry-leading third-party services for translation. These providers maintain high standards for data security and privacy protection, ensuring your data is processed in accordance with strict enterprise privacy practices. They receive only the minimum data necessary to perform the translation and are contractually obligated not to retain or misuse your data.</p>
+    <section id="storage">
+      <h2><span class="n">05</span>Storage &amp; retention</h2>
+      <p>We keep your data for the shortest time possible. In practice, that means:</p>
+      <table class="tbl">
+        <thead><tr><th>Data</th><th>Retention</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Your uploaded photos</td><td><span class="pill temp">Processing only</span></td><td>Held in temporary memory only while your image is generated, then discarded. Not stored on our servers.</td></tr>
+          <tr><td>Generated baby images</td><td><span class="pill you">Your choice</span></td><td>Shown to you in the App. Saved to your device only if you tap Save or Share. Not stored on our servers.</td></tr>
+          <tr><td>Copies inside the App</td><td><span class="pill no">None kept</span></td><td>The App does not maintain a hidden gallery. Any temporary cache is cleared automatically.</td></tr>
+          <tr><td>Support emails</td><td><span class="pill temp">As needed</span></td><td>Kept only as long as needed to resolve your request, then deleted.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b9a3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <p>Because we don't keep your photos or results, <strong>we cannot recover them later.</strong> If you'd like to keep a result, please save it to your device before closing the App.</p>
+      </div>
+    </section>
 
-                <h3>Analytics and Usage Data</h3>
-                <ul class="list">
-                    <li><strong>Device and Usage Data:</strong> We may collect limited, non-personal data such as device model, locale/language, iOS version, app version, feature usage, and performance metrics.</li>
-                    <li><strong>Purpose:</strong> This data helps us understand how the app is used and improve reliability and user experience.</li>
-                    <li><strong>No Personal Data:</strong> Analytics data is not linked to personal information.</li>
-                </ul>
-            </section>
+    <section id="selling">
+      <h2><span class="n">06</span>We never sell your data</h2>
+      <p>We want to be absolutely clear:</p>
+      <ul class="cross">
+        <li>We do <strong>not</strong> sell, rent, license or trade your photos or generated images to anyone.</li>
+        <li>We do <strong>not</strong> share your images with advertisers, data brokers or marketing companies.</li>
+        <li>We do <strong>not</strong> publish, display or use your images in our marketing or anywhere public.</li>
+      </ul>
+      <p>Your images are only ever transmitted to the processing service needed to create your result (see <a href="#third">Section 7</a>). We may disclose information only if required by law, such as in response to a valid court order — and since we do not keep your images, there is generally nothing to disclose.</p>
+    </section>
 
-            <!-- Microphone -->
-            <section class="card" id="microphone">
-                <div class="card-head">
-                    <div class="ico tint-orange" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>
-                        </svg>
-                    </div>
-                    <h2>Microphone Access</h2>
-                </div>
-                <p>The Application requires access to your device's microphone solely to enable live translation and transcription features. Microphone access is only active while you are actively using these features and is never used for background recording.</p>
-            </section>
+    <section id="third">
+      <h2><span class="n">07</span>Third-party services</h2>
+      <p>To run the App, we rely on a small number of trusted service providers. Each one is used only for its specific function:</p>
+      <ul>
+        <li><strong>AI processing provider:</strong> performs the image generation on our behalf. Photos are sent securely, used only to create your result, and are not used for advertising or sold. We choose providers that do not use API data to train their models.</li>
+        <li><strong>Apple App Store / Google Play:</strong> distribute the App and process any purchases under their own privacy policies.</li>
+        <li><strong>Analytics, crash reporting or advertising (if enabled):</strong> may collect anonymous or device-level technical data (such as an advertising identifier, device model and app usage events) to keep the App stable and free. These services <strong>never receive your photos or generated images.</strong> On iOS, you control ad tracking through App Tracking Transparency; on Android, you can reset or delete your advertising ID in your device settings.</li>
+      </ul>
+      <p>These providers are bound by their own privacy policies and are not permitted to use your information for any purpose other than providing their service to us.</p>
+    </section>
 
-            <!-- Data Security -->
-            <section class="card" id="security">
-                <div class="card-head">
-                    <div class="ico tint-green" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>
-                        </svg>
-                    </div>
-                    <h2>Data Security</h2>
-                </div>
-                <p>We implement multiple layers of security measures to protect your data:</p>
-                <ul class="list">
-                    <li><strong>No Audio Storage:</strong> We do not store, record, or retain any of your audio data on our servers. Audio is streamed strictly for the purpose of real-time processing.</li>
-                    <li><strong>Secure Transmission:</strong> All communication with our third-party service providers is encrypted in transit using TLS 1.2+ protocols.</li>
-                    <li><strong>No Server Storage:</strong> We do not maintain any servers that store your audio, transcription, or translation data.</li>
-                    <li><strong>Platform Security:</strong> The Application uses standard platform-level security protections provided by iOS to safeguard your information.</li>
-                </ul>
-                <div class="note">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>
-                    </svg>
-                    <span>While we implement these security measures, no system is completely impenetrable, and we cannot guarantee absolute security.</span>
-                </div>
-            </section>
+    <section id="permissions">
+      <h2><span class="n">08</span>Device permissions</h2>
+      <p>The App may ask for the following permissions. Each is optional and requested only when you use the related feature:</p>
+      <ul>
+        <li><strong>Camera:</strong> to take a photo directly in the App.</li>
+        <li><strong>Photos / Media library:</strong> to pick existing photos, and to save a result to your gallery when you choose to.</li>
+        <li><strong>Internet access:</strong> to send photos securely for AI processing and receive your result.</li>
+      </ul>
+      <p>The App only accesses the specific photos you select. You can change or revoke any permission at any time in your device's Settings.</p>
+    </section>
 
-            <!-- Data Retention -->
-            <section class="card" id="retention">
-                <div class="card-head">
-                    <div class="ico tint-blue" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-                        </svg>
-                    </div>
-                    <h2>Data Retention</h2>
-                </div>
-                <p>Since the Application does not collect or store personal data on external servers, we do not retain user data. Session audio and transcription data are discarded once your session ends.</p>
-                <p>If you uninstall the Application, any locally stored data is removed from your device according to your device's operating system policies.</p>
-            </section>
+    <section id="consent">
+      <h2><span class="n">09</span>Responsible use &amp; consent</h2>
+      <p>Photos of faces are personal. By using the App, you agree that:</p>
+      <ul>
+        <li>You will only upload photos of yourself, or of other people who have given you permission to use their photos.</li>
+        <li>You will not upload photos of minors unless you are their parent or legal guardian.</li>
+        <li>You will not use the App to harass, impersonate, deceive, embarrass or harm anyone, or to create misleading content about real people.</li>
+        <li>You will not upload images that are sexual, violent, illegal or that you do not have the right to use.</li>
+      </ul>
+      <p>We may restrict access to the App for anyone who misuses it.</p>
+    </section>
 
-            <!-- Your Rights -->
-            <section class="card" id="rights">
-                <div class="card-head">
-                    <div class="ico tint-accent" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/>
-                        </svg>
-                    </div>
-                    <h2>Your Rights</h2>
-                </div>
-                <p>Depending on your location, you may have the right to access, correct, or delete your personal information. The Application does not require account creation and does not collect personally identifiable information such as your name, address, phone number, or email unless you voluntarily contact us. If you wish to exercise any privacy rights, please contact us at <a href="mailto:umairafzal10@yahoo.com">umairafzal10@yahoo.com</a>.</p>
-            </section>
+    <section id="disclaimer">
+      <h2><span class="n">10</span>About AI-generated content</h2>
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffc478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p><strong>For entertainment only.</strong> Images created by AI Baby Generator are artistic, AI-generated illustrations. They are not a scientific, medical or genetic prediction of what a real child would look like, and should not be relied on for any medical, genetic, legal or personal decision.</p>
+      </div>
+      <p>AI output can be imperfect or unexpected. Results are produced automatically and are not reviewed by humans.</p>
+    </section>
 
-            <!-- Children -->
-            <section class="card" id="children">
-                <div class="card-head">
-                    <div class="ico tint-orange" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
-                        </svg>
-                    </div>
-                    <h2>Children's Privacy</h2>
-                </div>
-                <p>The Application is not intended for children under the age of 13. We do not knowingly collect any personal information from children.</p>
-            </section>
+    <section id="children">
+      <h2><span class="n">11</span>Children's privacy</h2>
+      <p>The App is intended for users who are <strong>13 years of age or older</strong> (or the minimum age required in your country). We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us and we will promptly delete it.</p>
+    </section>
 
-            <!-- Changes -->
-            <section class="card" id="changes">
-                <div class="card-head">
-                    <div class="ico tint-green" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>
-                        </svg>
-                    </div>
-                    <h2>Changes to This Privacy Policy</h2>
-                </div>
-                <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page with a revised date. You are advised to review this Privacy Policy periodically for any changes.</p>
+    <section id="security">
+      <h2><span class="n">12</span>Security</h2>
+      <p>We take reasonable technical and organisational measures to protect information in transit and during processing, including:</p>
+      <ul>
+        <li>Encrypted connections (HTTPS/TLS) for all data sent from the App.</li>
+        <li>Processing in temporary memory without long-term storage of your images.</li>
+        <li>Limiting access so that no one on our team views your photos.</li>
+      </ul>
+      <p>The best protection is not keeping data at all, which is why we don't store your images. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
+    </section>
 
-                <h3>Your Consent</h3>
-                <p>By using the Application, you agree to this Privacy Policy.</p>
-            </section>
+    <section id="rights">
+      <h2><span class="n">13</span>Your privacy rights</h2>
+      <p>Depending on where you live (for example, under the EU/UK GDPR, the California Consumer Privacy Act (CCPA/CPRA) or similar laws), you may have the right to:</p>
+      <ul>
+        <li><strong>Access</strong> the personal information we hold about you.</li>
+        <li><strong>Correct</strong> inaccurate information.</li>
+        <li><strong>Delete</strong> your information.</li>
+        <li><strong>Object to or restrict</strong> certain processing.</li>
+        <li><strong>Data portability</strong> — receive your data in a portable format.</li>
+        <li><strong>Withdraw consent</strong> at any time, without affecting earlier processing.</li>
+        <li><strong>Opt out of the sale or sharing</strong> of personal information — though we do not sell your personal information.</li>
+        <li><strong>Lodge a complaint</strong> with your local data protection authority.</li>
+      </ul>
+      <p>Because we do not store your photos or results, in most cases there is no image data for us to return or delete. To make any request, email us at <a href="mailto:umairafzal10@yahoo.com">umairafzal10@yahoo.com</a>. We will respond within 30 days and will never discriminate against you for exercising your rights.</p>
+      <p>We process the limited information described in this policy on the basis of your consent (when you choose to upload photos), to provide the service you requested, and for our legitimate interest in keeping the App secure and working properly.</p>
+    </section>
 
-            <!-- Contact -->
-            <section class="contact" id="contact">
-                <h2>Questions? We're here to help.</h2>
-                <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-                <a class="btn" href="mailto:umairafzal10@yahoo.com">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/>
-                    </svg>
-                    umairafzal10@yahoo.com
-                </a>
-            </section>
+    <section id="international">
+      <h2><span class="n">14</span>International users</h2>
+      <p>Our service providers may process data in countries other than your own. Where this happens, we take steps to ensure your information receives an appropriate level of protection, such as standard contractual clauses. Because your images are processed only transiently and not stored, any such transfer is limited to the moment of generation.</p>
+    </section>
 
-        </main>
+    <section id="changes">
+      <h2><span class="n">15</span>Changes to this policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes to the App or to legal requirements. When we do, we will update the "Last updated" date at the top of this page, and where changes are significant we will notify you within the App. Continuing to use the App after changes take effect means you accept the updated policy.</p>
+    </section>
 
-        <footer>
-            © 2026 Live Translation: AI Translate. All rights reserved.
-        </footer>
-    </div>
+    <section id="contact">
+      <h2><span class="n">16</span>Contact us</h2>
+      <div class="contact">
+        <p>Questions, concerns or privacy requests? We're happy to help.</p>
+        <a class="btn" href="mailto:umairafzal10@yahoo.com?subject=AI%20Baby%20Generator%20-%20Privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M22 6l-10 7L2 6"/></svg>
+          umairafzal10@yahoo.com
+        </a>
+        <p style="margin-top:14px;font-size:14px">We aim to reply within 2–3 business days.</p>
+      </div>
+    </section>
+  </main>
+</div>
 
+<footer>
+  © <span id="yr">2026</span> AI Baby Generator · All rights reserved · <a href="mailto:umairafzal10@yahoo.com">umairafzal10@yahoo.com</a>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const top = document.getElementById('totop');
+  top.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+  window.addEventListener('scroll', () => top.classList.toggle('show', window.scrollY > 600), {passive:true});
+
+  // Highlight the current section in the table of contents
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          const a = map.get(e.target.id);
+          if (a) a.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('main section').forEach(s => obs.observe(s));
+  }
+</script>
 </body>
 </html>
